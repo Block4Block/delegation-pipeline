@@ -1,0 +1,119 @@
+commit c6bd94e4e37725fb849649fc03ce064ff53c398e
+Author: Has Jam On <82700061+HasJamOn@users.noreply.github.com>
+Date:   Wed Dec 2 10:23:39 2026 +0800
+
+    4.16: raw ore blocks and resin Free in Claims (SQ74-SQ77); concrete slabs and stairs no longer Free in Claims (SQ78)
+    
+    The owner's review answers of 2 December. The raw copper, iron and gold blocks and the resin block had never been
+    Free in Claims; the companion's claim counter counts them since 11 November. The 26.3 concrete slabs and stairs keep
+    costing one and dropping nothing, now inside claims too. breakbot checks both: 33 of 33 on the 26.3 copy.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/pom.xml b/pom.xml
+index e8e94d3..d988a8c 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -6,7 +6,7 @@
+ 
+     <groupId>hasjamon.block4block</groupId>
+     <artifactId>Block4Block</artifactId>
+-    <version>4.15</version>
++    <version>4.16</version>
+ 
+     <properties>
+         <maven.compiler.source>21</maven.compiler.source>
+diff --git a/src/main/resources/config.yml b/src/main/resources/config.yml
+index 24c43ed..448b597 100644
+--- a/src/main/resources/config.yml
++++ b/src/main/resources/config.yml
+@@ -507,6 +507,11 @@ blacklisted-claim-blocks:
+   - BONE_BLOCK
+   - HAY_BLOCK
+   - LAPIS_BLOCK
++  # The raw ore blocks and resin, like the other storage blocks (SQ74-SQ77, 2 December)
++  - RAW_COPPER_BLOCK
++  - RAW_IRON_BLOCK
++  - RAW_GOLD_BLOCK
++  - RESIN_BLOCK
+   - ENCHANTING_TABLE
+   - NETHERITE_BLOCK
+   - ZOMBIE_HEAD
+@@ -595,39 +600,6 @@ blacklisted-claim-blocks:
+   - BAMBOO_TRAPDOOR
+   - SLIME_BLOCK
+   - HONEY_BLOCK
+-  # 26.3: concrete slabs and stairs like concrete
+-  - WHITE_CONCRETE_SLAB
+-  - WHITE_CONCRETE_STAIRS
+-  - ORANGE_CONCRETE_SLAB
+-  - ORANGE_CONCRETE_STAIRS
+-  - MAGENTA_CONCRETE_SLAB
+-  - MAGENTA_CONCRETE_STAIRS
+-  - LIGHT_BLUE_CONCRETE_SLAB
+-  - LIGHT_BLUE_CONCRETE_STAIRS
+-  - YELLOW_CONCRETE_SLAB
+-  - YELLOW_CONCRETE_STAIRS
+-  - LIME_CONCRETE_SLAB
+-  - LIME_CONCRETE_STAIRS
+-  - PINK_CONCRETE_SLAB
+-  - PINK_CONCRETE_STAIRS
+-  - GRAY_CONCRETE_SLAB
+-  - GRAY_CONCRETE_STAIRS
+-  - LIGHT_GRAY_CONCRETE_SLAB
+-  - LIGHT_GRAY_CONCRETE_STAIRS
+-  - CYAN_CONCRETE_SLAB
+-  - CYAN_CONCRETE_STAIRS
+-  - PURPLE_CONCRETE_SLAB
+-  - PURPLE_CONCRETE_STAIRS
+-  - BLUE_CONCRETE_SLAB
+-  - BLUE_CONCRETE_STAIRS
+-  - BROWN_CONCRETE_SLAB
+-  - BROWN_CONCRETE_STAIRS
+-  - GREEN_CONCRETE_SLAB
+-  - GREEN_CONCRETE_STAIRS
+-  - RED_CONCRETE_SLAB
+-  - RED_CONCRETE_STAIRS
+-  - BLACK_CONCRETE_SLAB
+-  - BLACK_CONCRETE_STAIRS
+   # 26.3: shelf mushroom, a utility block (SQ70)
+   - SHELF_MUSHROOM
+ 
+diff --git a/src/main/resources/plugin.yml b/src/main/resources/plugin.yml
+index 7ba46fc..79ed5d1 100644
+--- a/src/main/resources/plugin.yml
++++ b/src/main/resources/plugin.yml
+@@ -3,7 +3,7 @@ main: hasjamon.block4block.Block4Block
+ api-version: 1.21
+ authors: [ HasJamOn, Bahm, gtg_cya ]
+ softdepend: [ ProtocolLib, packetevents ]
+-version: 4.15
++version: 4.16
+ description: Block4Block plugin
+ commands:
+   die:
+diff --git a/tools/test-server/bots/breakbot.js b/tools/test-server/bots/breakbot.js
+index 493223b..e796367 100644
+--- a/tools/test-server/bots/breakbot.js
++++ b/tools/test-server/bots/breakbot.js
+@@ -200,13 +200,18 @@ bot.once("spawn", async () => {
+   }
+ 
+   if (v263) {
+-    // Free in Claims: the concrete slabs and stairs, like concrete, and the shelf mushroom (SQ70).
+-    for (const [i, name] of ["white_concrete_slab", "shelf_mushroom"].entries()) {
++    // Free in Claims: the shelf mushroom (SQ70), and since 4.16 the raw ore blocks and resin (SQ74-SQ77).
++    for (const [i, name] of ["shelf_mushroom", "raw_copper_block", "raw_iron_block", "raw_gold_block", "resin_block"].entries()) {
+       run(`give VetBot ${name} 2`); await sleep(1200);
+       const r = await breakNew(name, spot);
+       check(`${name} inside your own claim: free, and it drops itself`, r.left === "air" && count(name) === 2 && r.dropped, r.left + "; in inventory: " + count(name) + "; dropped: " + r.dropped);
+       run(`clear VetBot ${name}`); await sleep(800);
+     }
++    // Not Free in Claims since 4.16 (SQ78): the concrete slabs and stairs cost one and drop nothing in your claim too.
++    run("give VetBot white_concrete_slab 2"); await sleep(1200);
++    const c = await breakNew("white_concrete_slab", spot);
++    check("white_concrete_slab inside your own claim: costs one and drops nothing", c.left === "air" && count("white_concrete_slab") === 1 && !c.dropped, c.left + "; in inventory: " + count("white_concrete_slab") + "; dropped: " + c.dropped);
++    run("clear VetBot white_concrete_slab"); await sleep(800);
+   }
+ 
+   console.log(pass + " of " + total + " checks passed.");

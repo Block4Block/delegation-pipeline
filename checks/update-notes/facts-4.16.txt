@@ -1,0 +1,6 @@
+- Date: 2 December. Version 4.16, on the 26.3 server.
+- Why: the owner asked for a review of every change since 1 November after noticing raw copper and raw iron blocks cost a block to break in their own claim.
+- Raw copper, iron and gold blocks and the resin block were never Free in Claims: not in any commit, and not on the server in the 19 and 25 November backups.
+- Since 11 November the companion's claim counter (B4BClaimAssetCounter 1.7.4) counts them; that changes nothing about breaking.
+- Owner rulings: SQ74-SQ77, all four Free in Claims like the other storage blocks. SQ78: the 26.3 concrete slabs and stairs are not Free in Claims (cost one, drop nothing everywhere).
+- The concrete slabs and stairs had been made Free in Claims in the 26.3 step without asking the owner (because concrete is).

@@ -1,0 +1,8 @@
+{
+  "base_url": "http://127.0.0.1:8080",
+  "model": "inkling-2-mini-sq-15",
+  "allow_remote": false,
+  "max_rounds": 4,
+  "timeout_minutes": 40,
+  "_note": "BIZ18 (2 December): Inkling 2 Mini on this PC through Strata. Picked when MUSE_ENDPOINT=local; runs side by side with the proxy."
+}

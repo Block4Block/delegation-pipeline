@@ -1,0 +1,71 @@
+commit 77b6909fd1d720173581958e9f092e4c2a4b3d1d
+Author: Has Jam On <82700061+HasJamOn@users.noreply.github.com>
+Date:   Wed Dec 2 21:43:41 2026 +0800
+
+    4.17: the plain and exposed lightning rods are Free in Claims (SQ82)
+    
+    A typo, EXPOSED_IGHTNING_ROD, in blacklisted-claim-blocks matched no block,
+    so LIGHTNING_ROD and EXPOSED_LIGHTNING_ROD still cost one in your own claim
+    while the other six rods were free. The owner chose all eight free (SQ82).
+    The typo line is the only line removed. breakbot checks both rods.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/pom.xml b/pom.xml
+index d988a8c..5f49362 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -6,7 +6,7 @@
+ 
+     <groupId>hasjamon.block4block</groupId>
+     <artifactId>Block4Block</artifactId>
+-    <version>4.16</version>
++    <version>4.17</version>
+ 
+     <properties>
+         <maven.compiler.source>21</maven.compiler.source>
+diff --git a/src/main/resources/config.yml b/src/main/resources/config.yml
+index 448b597..081e0ae 100644
+--- a/src/main/resources/config.yml
++++ b/src/main/resources/config.yml
+@@ -256,7 +256,9 @@ blacklisted-claim-blocks:
+   - WAXED_EXPOSED_COPPER_GOLEM_STATUE
+   - WAXED_WEATHERED_COPPER_GOLEM_STATUE
+   - WAXED_OXIDIZED_COPPER_GOLEM_STATUE
+-  - EXPOSED_IGHTNING_ROD
++  # The plain and exposed lightning rods: a typo (EXPOSED_IGHTNING_ROD) had left them out (SQ82, 2 December)
++  - LIGHTNING_ROD
++  - EXPOSED_LIGHTNING_ROD
+   - WEATHERED_LIGHTNING_ROD
+   - OXIDIZED_LIGHTNING_ROD
+   - WAXED_LIGHTNING_ROD
+diff --git a/src/main/resources/plugin.yml b/src/main/resources/plugin.yml
+index 79ed5d1..39e5b92 100644
+--- a/src/main/resources/plugin.yml
++++ b/src/main/resources/plugin.yml
+@@ -3,7 +3,7 @@ main: hasjamon.block4block.Block4Block
+ api-version: 1.21
+ authors: [ HasJamOn, Bahm, gtg_cya ]
+ softdepend: [ ProtocolLib, packetevents ]
+-version: 4.16
++version: 4.17
+ description: Block4Block plugin
+ commands:
+   die:
+diff --git a/tools/test-server/bots/breakbot.js b/tools/test-server/bots/breakbot.js
+index e796367..3a00d1a 100644
+--- a/tools/test-server/bots/breakbot.js
++++ b/tools/test-server/bots/breakbot.js
+@@ -200,8 +200,10 @@ bot.once("spawn", async () => {
+   }
+ 
+   if (v263) {
+-    // Free in Claims: the shelf mushroom (SQ70), and since 4.16 the raw ore blocks and resin (SQ74-SQ77).
+-    for (const [i, name] of ["shelf_mushroom", "raw_copper_block", "raw_iron_block", "raw_gold_block", "resin_block"].entries()) {
++    // Free in Claims: the shelf mushroom (SQ70), since 4.16 the raw ore blocks and resin (SQ74-SQ77), and since 4.17
++    // the plain and exposed lightning rods, which a typo had left out (SQ82).
++    for (const [i, name] of ["shelf_mushroom", "raw_copper_block", "raw_iron_block", "raw_gold_block", "resin_block",
++                             "lightning_rod", "exposed_lightning_rod"].entries()) {
+       run(`give VetBot ${name} 2`); await sleep(1200);
+       const r = await breakNew(name, spot);
+       check(`${name} inside your own claim: free, and it drops itself`, r.left === "air" && count(name) === 2 && r.dropped, r.left + "; in inventory: " + count(name) + "; dropped: " + r.dropped);

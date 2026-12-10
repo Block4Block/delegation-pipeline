@@ -1,0 +1,8 @@
+# Muse's own Claude config, sessions and transcripts
+.muse-config/
+# Run folders hold worktrees and diffs of other repos; usage and ledgers stay local too
+runs/
+autotune/results/
+__pycache__/
+dashboard/index-doc.json
+runs/health.json

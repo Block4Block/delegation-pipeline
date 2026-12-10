@@ -1,0 +1,5 @@
+- Date: 2 December. Version 4.17.
+- Since a 12 November 2025 config edit, blacklisted-claim-blocks held EXPOSED_IGHTNING_ROD, which is no block, so the plain and exposed lightning rods still cost one in the owner's own claim while the other six were free.
+- The Server Queue's daily rule-drift job found it. Owner ruling SQ82: all eight Free in Claims.
+- breakbot passed 35/35 on the 26.3 offline copy. The rule-drift job now checks all eight rods every day.
+- It ships with the next plugin install, as the owner chose.

@@ -1,0 +1,400 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.md{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-xl)}
+.md h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0}
+.md h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.md .lede{margin:var(--cds-gap-sm) 0 var(--cds-gap-xs);font-size:17px;line-height:1.5;max-width:72ch}
+.md .how{margin:0 0 var(--cds-gap-xs);line-height:1.5;max-width:72ch}
+.md .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.md .sub{margin:0 0 var(--cds-gap-md);max-width:72ch}
+.md .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:var(--cds-gap-md)}
+.md .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.md .kpi b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:34px;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.md .kpi-s{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:28px;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.md .two{display:grid;gap:var(--cds-gap-md);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.md .two{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.md .fig{position:relative;min-height:240px}
+.md .strip{position:relative;min-height:170px}
+.md .legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.md .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.md .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 8px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:2}
+.md .jobs{display:grid;gap:10px;min-height:120px}
+.md .jrow{display:grid;grid-template-columns:minmax(6em,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.md .jbar{display:flex;height:14px;background:var(--cds-chart-grid);border-radius:3px;overflow:hidden}
+.md .jval{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--color-fg-muted);font-size:13px}
+.md .scroll{overflow-x:auto}
+.md table{border-collapse:collapse;width:100%;font-size:14px}
+.md th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.md td{padding:8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.md td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.md td.note{min-width:16em;color:var(--color-fg-muted)}
+.md td details summary{font-weight:400;color:var(--color-fg-muted);font-size:13px}
+.md td details p{margin:6px 0 0;font-size:13px;color:var(--color-fg-muted);max-width:60ch}
+.md .pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;border:1px solid currentColor;white-space:nowrap}
+.md .ok{color:var(--color-ok)}
+.md .warn{color:var(--color-warn)}
+.md .bad{color:var(--color-bad)}
+.md .who{display:inline-flex;align-items:center;white-space:nowrap}
+.md .status{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:var(--cds-gap-md);font-size:14px}
+.md .status b{display:block;font-weight:var(--cds-font-weight-medium);margin-top:2px}
+.md .empty{color:var(--color-fg-muted);font-size:14px;margin:var(--cds-gap-sm) 0 0}
+.md svg text{font-size:12px;fill:var(--cds-text-secondary)}
+.md details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.md details.card p{max-width:72ch;margin:var(--cds-gap-sm) 0}
+</style>
+
+<div class="md">
+  <header id="top">
+    <h1>Block4Block delegation activity</h1>
+    <p class="how">Claude hands small, checkable pieces of work to cheaper models, writes their brief and checks what comes back. Anything that needs your rulings, the live server or secrets stays with Claude.</p>
+    <p class="lede" data-draw="lede">—</p>
+    <div class="legend" style="margin:0"><span><i class="sw" style="background:var(--dash-c0)"></i>Muse Spark, through the proxy (leaves this PC)</span><span><i class="sw" style="background:var(--dash-c1)"></i>Qwen4, on this PC (since 9 December)</span><span><i class="sw" style="background:var(--dash-c2)"></i>Inkling, on this PC (to 3 December; back from 10 December for mechanical tasks)</span></div>
+    <p class="muted">Data as of <span data-draw="asof" data-source="status" data-field="generated_at" data-row="0">—</span>, refreshed once a day.</p>
+  </header>
+
+  <section class="kpis" id="headline">
+    <div class="card kpi"><span class="muted">Work Claude didn't have to do</span><b data-draw="k-tokens" data-source="totals" data-field="tokens" data-row="0">—</b><span class="muted" data-draw="k-tokens-sub"></span></div>
+    <div class="card kpi"><span class="muted">Done on this PC, free</span><b data-draw="k-local" data-source="totals" data-field="local_share" data-row="0">—</b><span class="muted">of those tokens, by Qwen4 or Inkling</span></div>
+    <div class="card kpi"><span class="muted">Coding runs that passed their tests</span><b data-draw="k-runs" data-source="totals" data-field="runs_pass" data-row="0">—</b><span class="muted" data-draw="k-runs-sub"></span></div>
+    <div class="card kpi"><span class="muted">Head-to-head comparisons</span><b data-draw="k-scores" data-source="totals" data-field="scored" data-row="0">—</b><span class="muted" data-draw="k-scores-sub"></span></div>
+  </section>
+
+  <section class="card" id="claude">
+    <h2>Claude's own tokens</h2>
+    <p class="muted sub">What Claude itself spent in every Block4Block session (subagents included), from Claude Code's own logs on this PC. Tokens here are new input plus output; re-read context (cache reads) is cheaper and shown apart. A reply counts towards delegation when its tool calls touch the delegation system (briefs, runs, reviews, scoring), and towards this page when they touch the page or its feed: an estimate, since Claude's thinking between those steps isn't counted.</p>
+    <div class="kpis">
+      <div><span class="muted">All Block4Block work</span><b class="kpi-s" data-draw="c-all" data-source="claudeTotals" data-field="all" data-row="0">—</b><span class="muted" data-draw="c-all-sub"></span></div>
+      <div><span class="muted">The delegation system</span><b class="kpi-s" data-draw="c-del" data-source="claudeTotals" data-field="delegation" data-row="0">—</b><span class="muted" data-draw="c-del-sub"></span></div>
+      <div><span class="muted">This page</span><b class="kpi-s" data-draw="c-dash" data-source="claudeTotals" data-field="dashboard" data-row="0">—</b><span class="muted" data-draw="c-dash-sub"></span></div>
+    </div>
+    <div class="legend" style="margin-top:var(--cds-gap-md)"><span><i class="sw" style="background:var(--dash-c3)"></i>Delegation system</span><span><i class="sw" style="background:var(--dash-c4)"></i>This page</span><span><i class="sw" style="background:var(--cds-chart-grid)"></i>Everything else</span></div>
+    <div class="fig" data-draw="c-perday" data-source="claudePerDay" role="img" aria-label="Stacked bars of Claude's tokens per day: delegation, this page, everything else"></div>
+  </section>
+
+  <section class="card" id="kinds">
+    <h2>Which kinds of task are delegated</h2>
+    <p class="muted sub">A kind of task goes to a model only after Claude scores its result against Claude's own. Until a kind has five scored comparisons, it runs on both Muse Spark and Qwen4 (and Inkling, if a check decides pass or fail); then the cheapest model that does as well takes it.</p>
+    <div class="scroll"><table data-source="kinds" data-row-key="kind">
+      <thead><tr><th data-field="kind">Kind of task</th><th data-field="verdict">Verdict</th><th data-field="runs">Scored runs</th><th data-field="pass_rate">Result</th><th data-field="last_scored">Last scored</th></tr></thead>
+      <tbody data-draw="t-kinds"></tbody>
+    </table></div>
+    <p class="empty" data-draw="e-kinds" hidden></p>
+  </section>
+
+  <section class="two">
+    <div class="card" id="per-day">
+      <h2>Work per day, by model</h2>
+      <p class="muted sub">Tokens read plus tokens written, for every call: the daily jobs, the coding runs and the Lectern playtests.</p>
+      <div class="fig" data-draw="perday" data-source="perDay" role="img" aria-label="Stacked bars of tokens per day, one colour per model"></div>
+    </div>
+    <div class="card" id="by-job">
+      <h2>Biggest jobs</h2>
+      <p class="muted sub">Tokens per job by model; on the right, the number of calls and the average time per call.</p>
+      <div class="jobs" data-draw="byjob" data-source="byJob"></div>
+    </div>
+  </section>
+
+  <section class="card" id="scores">
+    <h2>Daily jobs: Muse Spark against this PC</h2>
+    <p class="muted sub">Each daily report job runs on both; Claude reads the two answers and says which was better. A job moves to the winner after five scored days.</p>
+    <div class="scroll"><table data-source="scores" data-row-key="job,day">
+      <thead><tr><th data-field="day">Day</th><th data-field="job">Job</th><th data-field="better">Better</th><th data-field="proxy">Muse Spark</th><th data-field="local">This PC (Inkling to 3 Dec, Qwen4 since 9 Dec)</th><th data-field="note">Why</th></tr></thead>
+      <tbody data-draw="t-scores"></tbody>
+    </table></div>
+    <p class="empty" data-draw="e-scores" hidden></p>
+  </section>
+
+  <section class="card" id="runs">
+    <h2>Coding runs, newest first</h2>
+    <p class="muted sub">The model writes code from Claude's spec in a separate copy of the project. The script runs the tests again itself, and Claude reviews the change before anything is merged: a normal review if the tests pass and nothing strays outside the spec, a deep one otherwise.</p>
+    <div class="scroll"><table data-source="runs" data-row-key="run">
+      <thead><tr><th data-field="started">Started</th><th data-field="task">Task</th><th data-field="backend">Model</th><th data-field="tests">Tests</th><th data-field="gate">Review</th><th data-field="rounds">Rounds</th><th data-field="minutes">Minutes</th></tr></thead>
+      <tbody data-draw="t-runs"></tbody>
+    </table></div>
+    <p class="empty" data-draw="e-runs" hidden></p>
+  </section>
+
+  <section class="two">
+    <div class="card" id="daily">
+      <h2>Daily jobs, last 7 days</h2>
+      <p class="muted sub">Four report jobs a day on each model. The run on this PC is skipped while Minecraft or OBS is open, or another program holds the graphics card.</p>
+      <div class="scroll"><table data-source="daily" data-row-key="day,backend,job">
+        <thead><tr><th data-field="day">Day</th><th data-field="backend">Model</th><th data-field="job">Job</th><th data-field="status">Result</th><th data-field="seconds">Seconds</th></tr></thead>
+        <tbody data-draw="t-daily"></tbody>
+      </table></div>
+      <p class="empty" data-draw="e-daily" hidden></p>
+    </div>
+    <div class="card" id="health">
+      <h2>Right now</h2>
+      <div class="status">
+        <div><span class="muted">Daily jobs last ran</span><b data-draw="s-last" data-source="status" data-field="scheduler_last_run" data-row="0">—</b></div>
+        <div><span class="muted">Result</span><b data-draw="s-result" data-source="status" data-field="scheduler_result" data-row="0">—</b></div>
+        <div><span class="muted">Next run</span><b data-draw="s-next" data-source="status" data-field="scheduler_next_run" data-row="0">—</b></div>
+        <div><span class="muted">Qwen4 loaded on the graphics card</span><b data-draw="s-qwen" data-source="status" data-field="strata_running" data-row="0">—</b></div>
+      </div>
+      <p class="muted" style="margin-top:var(--cds-gap-md)">Qwen4 starts when a job needs it and stops afterwards, so "no" is normal between jobs.</p>
+    </div>
+  </section>
+
+  <section class="card" id="reports">
+    <h2>Report history</h2>
+    <p class="muted sub">One dot per report a daily job wrote. It also shows the work from before 2 December, when calls weren't yet logged one by one.</p>
+    <div class="strip" data-draw="strip" data-source="reports" role="img" aria-label="Dots on a time line, one row per job, one dot per report written"></div>
+  </section>
+
+  <details class="card" id="terms">
+    <summary>What the words mean</summary>
+    <p><b>Tokens</b>: the pieces of text a model reads and writes. Tokens done by Muse Spark, Qwen4 or Inkling don't count against your Claude Pro limit; Claude still spends some writing briefs and checking results.</p>
+    <p><b>Proxy</b>: Muse Spark runs on someone else's servers through a proxy, so that work leaves this PC. Qwen4 and Inkling run on this PC's graphics card.</p>
+    <p><b>Verdicts</b>: delegate (the model matched Claude), review-closely (usable, but it missed edge cases, so Claude checks harder) or keep (Claude does it).</p>
+    <p><b>Rounds</b>: when the tests fail, the script sends the model back to fix them, up to three times.</p>
+  </details>
+</div>
+
+<script>
+{
+  dash.loader('calls', {description: 'Takes the "calls" list from the feed file.', fn: ({answer}) => ({data: answer.calls || [], meta: answer.meta})});
+  dash.loader('runs', {description: 'Takes the "runs" list from the feed file.', fn: ({answer}) => ({data: answer.runs || [], meta: answer.meta})});
+  dash.loader('daily', {description: 'Takes the "daily" list from the feed file.', fn: ({answer}) => ({data: answer.daily || [], meta: answer.meta})});
+  dash.loader('scores', {description: 'Takes the "scores" list from the feed file.', fn: ({answer}) => ({data: answer.scores || [], meta: answer.meta})});
+  dash.loader('kinds', {description: 'Takes the "kinds" list from the feed file.', fn: ({answer}) => ({data: answer.kinds || [], meta: answer.meta})});
+  dash.loader('reports', {description: 'Takes the "reports" list from the feed file.', fn: ({answer}) => ({data: answer.reports || [], meta: answer.meta})});
+  dash.loader('claude', {description: 'Takes the "claude" list from the feed file: Claude's own tokens per day and bucket.', fn: ({answer}) => ({data: answer.claude || [], meta: answer.meta})});
+  dash.loader('status', {description: 'Takes the "status" row from the feed file.', fn: ({answer}) => ({data: answer.status || [], meta: answer.meta})});
+
+  const B = ['proxy', 'local', 'inkling'];
+  const NAME = {proxy: 'Muse Spark', local: 'Qwen4', inkling: 'Inkling'};
+  const tok = (c) => (+c.input_tokens || 0) + (+c.output_tokens || 0);
+  const split = (v) => Object.fromEntries(B.map((b) => [b, d3.sum(v.filter((c) => (c.backend || 'proxy') === b), tok)]));
+
+  // Who each daily-job comparison was against: "this PC" was Inkling until 9 December, Qwen4 since.
+  const vs = (scores, model, p) => { const v = scores.filter((x) => (x.local_model || 'local') === model);
+    return {[p + '_scored']: v.length, [p + '_proxy']: v.filter((x) => x.better === 'proxy').length,
+      [p + '_local']: v.filter((x) => x.better === 'local').length, [p + '_tie']: v.filter((x) => x.better === 'tie').length}; };
+  dash.calc('totals', {
+    inputs: ['calls', 'runs', 'scores'], title: 'Headline totals',
+    description: 'Calls, tokens and runs added up over all models; the local share is Qwen4 and Inkling tokens over all tokens.',
+    fn: (calls, runs, scores) => {
+      const s = split(calls), all = s.proxy + s.local + s.inkling;
+      return [{
+        calls: calls.length, tokens: all, ...s,
+        local_share: all ? Math.round((s.local + s.inkling) / all * 1000) / 10 : 0,
+        runs: runs.length, runs_pass: runs.filter((r) => r.tests === 'pass').length, runs_deep: runs.filter((r) => r.gate === 'deep review').length,
+        scored: scores.length, ...vs(scores, 'local', 'q'), ...vs(scores, 'inkling', 'i'),
+        first_day: d3.min(calls, (c) => c.day) || '',
+      }];
+    },
+  });
+  dash.calc('perDay', {
+    inputs: ['calls'], title: 'Tokens per day',
+    description: 'Tokens read plus written per day, split by model.',
+    fn: (calls) => d3.sort(d3.rollups(calls, (v) => ({...split(v), calls: v.length}), (c) => c.day), (d) => d[0]).map(([day, v]) => ({day, ...v})),
+  });
+  dash.calc('byJob', {
+    inputs: ['calls'], title: 'Biggest jobs',
+    description: 'Tokens per job split by model, with the number of calls and the average seconds per call; the eight biggest, the rest added up as "everything else".',
+    fn: (calls) => {
+      const rows = d3.sort(d3.rollups(calls, (v) => ({...split(v), calls: v.length, secs: d3.sum(v, (c) => +c.seconds || 0)}), (c) => c.job || 'unnamed'),
+        (d) => -(d[1].proxy + d[1].local + d[1].inkling)).map(([job, v]) => ({job, ...v}));
+      const top = rows.slice(0, 8), rest = rows.slice(8);
+      if (rest.length) top.push({job: `everything else (${rest.length} jobs)`, ...Object.fromEntries([...B, 'calls', 'secs'].map((k) => [k, d3.sum(rest, (r) => r[k])]))});
+      return top.map((r) => ({...r, avg_seconds: r.calls ? Math.round(r.secs / r.calls) : 0}));
+    },
+  });
+
+  const CB = ['delegation', 'dashboard', 'other'];
+  const ctok = (r) => (+r.fresh_in || 0) + (+r.output || 0);
+  dash.calc('claudeTotals', {
+    inputs: ['claude'], title: "Claude's own tokens",
+    description: 'New input plus output per bucket, all days added up; cache reads and replies alongside.',
+    fn: (rows) => {
+      const o = {first_day: d3.min(rows, (r) => r.day) || ''};
+      for (const b of [...CB, 'all']) { const v = b === 'all' ? rows : rows.filter((r) => r.bucket === b);
+        o[b] = d3.sum(v, ctok); o[b + '_cache'] = d3.sum(v, (r) => +r.cache_read || 0); o[b + '_replies'] = d3.sum(v, (r) => +r.replies || 0); }
+      return [o];
+    },
+  });
+  dash.calc('claudePerDay', {
+    inputs: ['claude'], title: "Claude's tokens per day",
+    description: 'New input plus output per day, split into delegation, this page and everything else.',
+    fn: (rows) => d3.sort(d3.rollups(rows, (v) => Object.fromEntries(CB.map((b) => [b, d3.sum(v.filter((r) => r.bucket === b), ctok)])), (r) => r.day), (d) => d[0]).map(([day, v]) => ({day, ...v})),
+  });
+
+  const fmt = d3.format(',');
+  const short = d3.format('.3~s');
+  const C = {proxy: dash.colors[0], local: dash.colors[1], inkling: dash.colors[2]};
+  document.querySelectorAll('.md').forEach((m) => { m.style.setProperty('--dash-c0', C.proxy); m.style.setProperty('--dash-c1', C.local); m.style.setProperty('--dash-c2', C.inkling); m.style.setProperty('--dash-c3', dash.colors[3]); m.style.setProperty('--dash-c4', dash.colors[4]); });
+  const wait = (el, st) => el.classList.toggle('dash-skeleton', st === 'loading');
+  const when = (s) => (s && s !== 'never' ? s.replace('T', ' ').slice(0, 16) : 'never');
+  const day = (s) => (s ? d3.utcFormat('%-d %b')(new Date(String(s).slice(0, 10))) : '');
+  const mark = (text, src, field) => { const s = document.createElement('span'); s.textContent = text; s.dataset.source = src; s.dataset.field = field; s.dataset.row = '0'; return s; };
+  const one = (name, src, field, show) => dash.draw(name, (el) => {
+    const d = dash.data(src); wait(el, d.status);
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = d.status === 'error' ? 'not loaded' : '—'; return; }
+    el.textContent = show(d.data[0][field], d.data[0]);
+  });
+
+  one('k-tokens', 'totals', 'tokens', (v) => short(v) + ' tokens');
+  one('k-tokens-sub', 'totals', 'tokens', (v, r) => `in ${fmt(r.calls)} model calls since ${day(r.first_day)}`);
+  one('k-local', 'totals', 'local_share', (v) => `${v}%`);
+  one('k-runs', 'totals', 'runs_pass', (v, r) => `${v} of ${r.runs}`);
+  one('k-runs-sub', 'totals', 'runs', (v, r) => `${r.runs_deep} needed a deep review`);
+  one('k-scores', 'totals', 'scored', (v) => fmt(v));
+  one('k-scores-sub', 'totals', 'scored', (v, r) => (v ? `Against Qwen4: Qwen4 better ${r.q_local}, Muse Spark ${r.q_proxy}, tie ${r.q_tie}. Against Inkling: Muse Spark ${r.i_proxy} of ${r.i_scored}.` : 'nothing scored yet'));
+  const pct = (a, b) => (b ? `${Math.round(a / b * 1000) / 10}%` : '0%');
+  one('c-all', 'claudeTotals', 'all', (v) => short(v) + ' tokens');
+  one('c-all-sub', 'claudeTotals', 'all', (v, r) => `${fmt(r.all_replies)} replies since ${day(r.first_day)}; ${short(r.all_cache)} re-read from cache`);
+  one('c-del', 'claudeTotals', 'delegation', (v) => short(v) + ' tokens');
+  one('c-del-sub', 'claudeTotals', 'delegation', (v, r) => `${pct(v, r.all)} of all; ${fmt(r.delegation_replies)} replies, ${short(r.delegation_cache)} from cache`);
+  one('c-dash', 'claudeTotals', 'dashboard', (v) => short(v) + ' tokens');
+  one('c-dash-sub', 'claudeTotals', 'dashboard', (v, r) => `${pct(v, r.all)} of all; ${fmt(r.dashboard_replies)} replies, ${short(r.dashboard_cache)} from cache`);
+  one('asof', 'status', 'generated_at', (v) => when(v));
+  one('s-last', 'status', 'scheduler_last_run', (v) => when(v));
+  one('s-result', 'status', 'scheduler_result', (v) => v || '—');
+  one('s-next', 'status', 'scheduler_next_run', (v) => when(v));
+  one('s-qwen', 'status', 'strata_running', (v) => (v ? 'yes' : 'no'));
+
+  dash.draw('lede', (el) => {
+    const d = dash.data('totals'); wait(el, d.status);
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    const r = d.data[0];
+    const score = !r.scored ? 'No daily job has been compared yet.'
+      : `On the daily jobs, Qwen4 was better than Muse Spark ${r.q_local} times, Muse Spark ${r.q_proxy}, with ${r.q_tie} ${r.q_tie === 1 ? 'tie' : 'ties'}; before 9 December, Muse Spark beat Inkling ${r.i_proxy} of ${r.i_scored} times.`;
+    el.replaceChildren('Since ', day(r.first_day), ', other models have done ', mark(short(r.tokens), 'totals', 'tokens'),
+      ' tokens of work for Claude, ', mark(`${r.local_share}%`, 'totals', 'local_share'), ' of it free on this PC. ',
+      mark(`${r.runs_pass} of ${r.runs}`, 'totals', 'runs_pass'), ' coding runs passed their tests. ' + score);
+  });
+
+  const tip = (box) => { let t = box.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.append(t); } return t; };
+  const place = (box, t, x, y) => { const w = t.offsetWidth; t.style.left = `${Math.max(0, Math.min(box.clientWidth - w, x - w / 2))}px`; t.style.top = `${Math.max(0, y - t.offsetHeight - 8)}px`; };
+  const br = () => document.createElement('br');
+
+  dash.draw('perday', (el) => {
+    const d = dash.data('perDay'); wait(el, d.status); el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This chart could not load.' : ''; return; }
+    if (!d.data.length) { el.textContent = 'No calls logged yet.'; return; }
+    const W = el.clientWidth, H = Math.max(240, el.clientHeight), m = {t: 20, r: 8, b: 26, l: 48};
+    const x = d3.scaleBand(d.data.map((r) => r.day), [m.l, W - m.r]).padding(0.35);
+    const total = (r) => r.proxy + r.local + r.inkling;
+    const y = d3.scaleLinear([0, d3.max(d.data, total) || 1], [H - m.b, m.t]).nice();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Tokens per day by model');
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(short).tickSize(-(W - m.l - m.r)))
+      .call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    const thin = d.data.length > 8 && W < 520;
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((v, i) => (thin && i % 2 ? '' : day(v))))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    const t = tip(el);
+    const g = svg.append('g').selectAll('g').data(d.data).join('g');
+    let below = (r, b) => B.slice(0, B.indexOf(b)).reduce((s, k) => s + r[k], 0);
+    for (const b of B) g.append('rect').attr('x', (r) => x(r.day)).attr('width', x.bandwidth()).attr('y', (r) => y(below(r, b) + r[b])).attr('height', (r) => y(0) - y(r[b])).style('fill', C[b]);
+    g.append('text').attr('x', (r) => x(r.day) + x.bandwidth() / 2).attr('y', (r) => y(total(r)) - 6).attr('text-anchor', 'middle').text((r) => short(total(r)));
+    g.on('pointerenter pointermove', (ev, r) => {
+      t.replaceChildren(d3.utcFormat('%-d %B')(new Date(r.day)), ...B.filter((b) => r[b]).flatMap((b) => [br(), `${NAME[b]} ${fmt(r[b])}`]), br(), `${r.calls} calls`);
+      t.hidden = false; const [px, py] = d3.pointer(ev, el); place(el, t, px, py);
+    }).on('pointerleave', () => { t.hidden = true; });
+  });
+
+  dash.draw('c-perday', (el) => {
+    const d = dash.data('claudePerDay'); wait(el, d.status); el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This chart could not load.' : ''; return; }
+    if (!d.data.length) { el.textContent = 'No Claude sessions found.'; return; }
+    const CC = {delegation: dash.colors[3], dashboard: dash.colors[4], other: 'var(--cds-chart-grid)'};
+    const CN = {delegation: 'Delegation system', dashboard: 'This page', other: 'Everything else'};
+    const W = el.clientWidth, H = Math.max(240, el.clientHeight), m = {t: 20, r: 8, b: 26, l: 48};
+    const x = d3.scaleBand(d.data.map((r) => r.day), [m.l, W - m.r]).padding(0.3);
+    const total = (r) => r.delegation + r.dashboard + r.other;
+    const y = d3.scaleLinear([0, d3.max(d.data, total) || 1], [H - m.b, m.t]).nice();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', "Claude's tokens per day");
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(short).tickSize(-(W - m.l - m.r)))
+      .call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    const every = Math.ceil(d.data.length / Math.max(2, Math.floor((W - m.l) / 60)));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((v, i) => (i % every ? '' : day(v))))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    const t = tip(el);
+    const g = svg.append('g').selectAll('g').data(d.data).join('g');
+    const below = (r, b) => CB.slice(0, CB.indexOf(b)).reduce((s, k) => s + r[k], 0);
+    for (const b of CB) g.append('rect').attr('x', (r) => x(r.day)).attr('width', x.bandwidth()).attr('y', (r) => y(below(r, b) + r[b])).attr('height', (r) => y(0) - y(r[b])).style('fill', CC[b]);
+    g.append('rect').attr('x', (r) => x(r.day)).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => {
+        t.replaceChildren(d3.utcFormat('%-d %B')(new Date(r.day)), ...CB.flatMap((b) => [br(), `${CN[b]} ${fmt(r[b])}`]));
+        t.hidden = false; const [px, py] = d3.pointer(ev, el); place(el, t, px, py);
+      }).on('pointerleave', () => { t.hidden = true; });
+  });
+
+  dash.draw('byjob', (el) => {
+    const d = dash.data('byJob'); wait(el, d.status);
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This list could not load.' : ''; return; }
+    if (!d.data.length) { el.textContent = 'No calls logged yet.'; return; }
+    const max = d3.max(d.data, (r) => r.proxy + r.local + r.inkling) || 1;
+    el.replaceChildren(...d.data.map((r) => {
+      const row = document.createElement('div'); row.className = 'jrow';
+      const name = document.createElement('span'); name.textContent = r.job.replace(/_/g, '-'); name.style.overflowWrap = 'anywhere';
+      const bar = document.createElement('div'); bar.className = 'jbar';
+      bar.title = `${r.job}: ` + B.filter((b) => r[b]).map((b) => `${NAME[b]} ${fmt(r[b])}`).join(', ') + ' tokens';
+      for (const b of B) { const s = document.createElement('i'); s.style.width = `${(r[b] / max) * 100}%`; s.style.background = C[b]; bar.append(s); }
+      const val = document.createElement('span'); val.className = 'jval'; val.textContent = `${short(r.proxy + r.local + r.inkling)} · ${r.calls} calls · ${r.avg_seconds} s`;
+      row.append(name, bar, val); return row;
+    }));
+  });
+
+  dash.draw('strip', (el) => {
+    const d = dash.data('reports'); wait(el, d.status); el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This chart could not load.' : ''; return; }
+    if (!d.data.length) { el.textContent = 'No reports yet.'; return; }
+    const jobs = [...new Set(d.data.map((r) => r.job))].sort();
+    const at = (r) => new Date(r.at);
+    const W = el.clientWidth, H = Math.max(170, jobs.length * 34 + 40), m = {t: 10, r: 16, b: 26, l: W < 520 ? 90 : 110};
+    const x = d3.scaleTime(d3.extent(d.data, at), [m.l, W - m.r]).nice();
+    const y = d3.scalePoint(jobs, [m.t + 10, H - m.b - 10]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Report times per job');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 3 : 6))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').selectAll('line').data(jobs).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (j) => y(j)).attr('y2', (j) => y(j)).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(jobs).join('text').attr('x', m.l - 8).attr('y', (j) => y(j) + 4).attr('text-anchor', 'end').text((j) => j);
+    const t = tip(el);
+    svg.append('g').selectAll('circle').data(d.data).join('circle').attr('cx', (r) => x(at(r))).attr('cy', (r) => y(r.job)).attr('r', 5)
+      .style('fill', (r) => (/-local\.md$/.test(r.file) ? C.local : C.proxy)).style('fill-opacity', 0.75)
+      .on('pointerenter', (ev, r) => { t.replaceChildren(r.job, br(), when(r.at)); t.hidden = false; place(el, t, x(at(r)), y(r.job)); })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+
+  const cell = (text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; if (text instanceof Node) td.append(text); else td.textContent = text ?? ''; return td; };
+  const pill = (text, cls) => { const s = document.createElement('span'); s.className = `pill ${cls}`; s.textContent = text; return s; };
+  const who = (b, label) => { const s = document.createElement('span'); s.className = 'who'; const i = document.createElement('i'); i.className = 'sw'; i.style.background = C[b] || 'var(--color-fg-muted)'; s.append(i, label || NAME[b] || b); return s; };
+  const more = (head, body) => { if (!body) return head; const f = document.createDocumentFragment(); const dv = document.createElement('div'); dv.textContent = head; const det = document.createElement('details'); const sm = document.createElement('summary'); sm.textContent = 'Why'; const p = document.createElement('p'); p.textContent = body; det.append(sm, p); f.append(dv, det); return f; };
+  const table = (name, src, emptyName, emptyText, rowFn, pick) => {
+    dash.draw(name, (tb) => {
+      const d = dash.data(src); wait(tb, d.status);
+      tb.replaceChildren(...(d.status === 'ok' ? (pick ? pick(d.data) : d.data).map(rowFn) : []));
+    });
+    dash.draw(emptyName, (p) => {
+      const d = dash.data(src);
+      p.hidden = !(d.status === 'error' || (d.status === 'ok' && !d.data.length));
+      p.textContent = d.status === 'error' ? 'This table could not load.' : (typeof emptyText === 'function' ? emptyText() : emptyText);
+    });
+  };
+  const tr = (key, cells) => { const r = document.createElement('tr'); if (key) r.dataset.key = key; r.append(...cells); return r; };
+  const enc = (...v) => v.map(encodeURIComponent).join(',');
+  const newest = (k) => (rows) => d3.sort(rows, (r) => r[k]).reverse();
+  const scoredDay = (s) => (/^\d{8}$/.test(s || '') ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : s);
+
+  table('t-kinds', 'kinds', 'e-kinds', 'None yet. Every kind of task stays with Claude until a calibration run scores it.', (r) => tr(enc(r.kind), [
+    cell(more(r.kind, r.note)), cell(pill(r.verdict, r.verdict === 'delegate' ? 'ok' : r.verdict === 'keep' ? 'bad' : 'warn')),
+    cell(r.runs, 'n'), cell(r.pass_rate, 'note'), cell(day(scoredDay(r.last_scored)), 'n')]));
+  table('t-scores', 'scores', 'e-scores', 'No job compared yet.', (r) => tr(enc(r.job, r.day), [
+    cell(day(r.day), 'n'), cell(r.job), cell(r.better === 'tie' ? pill('tie', 'warn') : who(r.better === 'local' ? (r.local_model || 'local') : r.better)),
+    cell(r.proxy, 'note'), cell(more(NAME[r.local_model || 'local'], r.local), 'note'), cell(r.note, 'note')]), newest('day'));
+  table('t-runs', 'runs', 'e-runs', 'No coding runs yet.', (r) => tr(enc(r.run), [
+    cell(when(r.started), 'n'), cell(r.task), cell(who(r.backend)),
+    cell(pill(r.error && r.tests !== 'pass' ? 'failed' : r.tests, r.tests === 'pass' ? 'ok' : 'bad')), cell(pill(r.gate, r.gate === 'normal review' ? 'ok' : 'warn')),
+    cell(r.rounds ?? '', 'n'), cell(r.error && r.minutes >= 40 ? `${r.minutes} (time limit)` : r.minutes, 'n')]), newest('started'));
+  table('t-daily', 'daily', 'e-daily', () => {
+    const s = dash.data('status');
+    const nxt = s.status === 'ok' && s.data.length ? when(s.data[0].scheduler_next_run) : '';
+    return `Task Scheduler hasn't run the daily jobs yet${nxt && nxt !== 'never' ? `; next run ${nxt}` : ''}.`;
+  }, (r) => tr(enc(r.day, r.backend, r.job), [
+    cell(day(r.day), 'n'), cell(who(r.backend)), cell(r.job), cell(pill(r.status, r.status === 'ok' ? 'ok' : r.status === 'skipped' ? 'warn' : 'bad')), cell(r.seconds == null ? '' : r.seconds, 'n')]),
+    (rows) => { const days = [...new Set(rows.map((r) => r.day))].sort().slice(-7); return d3.sort(rows.filter((r) => days.includes(r.day)), (r) => r.day).reverse(); });
+}
+</script>
